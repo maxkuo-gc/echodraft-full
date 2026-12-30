@@ -1,0 +1,5 @@
+echodraft-full
+Copyright 2026 Max Kuo
+
+The blocks of the head, the rotary position embedding and the way the decoder layers are run follow Qwen3-ASR,
+https://github.com/QwenLM/Qwen3-ASR, Copyright The Qwen team, licensed under the Apache License 2.0.

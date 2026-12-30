@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]
+# Chinese text uses full-width punctuation on purpose. The formatter takes care of long lines of code.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+# The tests import the scripts after extending sys.path.
+per-file-ignores = { "tests/*" = ["E402"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
