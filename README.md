@@ -6,6 +6,8 @@ A small head that writes a whole draft sentence at once and makes [Qwen3-ASR](ht
 
 | Qwen3-ASR model | EchoDraft-Full |
 |---|---|
+| [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | [Qwen3-ASR-0.6B-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-EchoDraft-Full) |
+| [Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [Qwen3-ASR-1.7B-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full) |
 | [Qwen3-ASR-0.6B-zh-TW](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-zh-TW) | [Qwen3-ASR-0.6B-zh-TW-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-zh-TW-EchoDraft-Full) |
 | [Qwen3-ASR-1.7B-zh-TW](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-zh-TW) | [Qwen3-ASR-1.7B-zh-TW-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-zh-TW-EchoDraft-Full) |
 
@@ -21,6 +23,17 @@ Speed from audio to text, relative to Qwen3-ASR without a draft, one segment at 
 | RTX 3060 Ti | 1.7B | 2.19x | **2.75x** | 24.1% (23.0 to 25.3) | 4.64x |
 | Apple M5 | 0.6B | 1.92x | **2.46x** | 27.5% (26.5 to 28.6) | 4.10x |
 | Apple M5 | 1.7B | 2.22x | **2.97x** | 33.6% (32.5 to 34.9) | 4.84x |
+
+### Official Qwen3-ASR, compared with EAGLE-3
+
+For the official Qwen3-ASR the comparison is with EAGLE-3 with post-norm ([0.6B](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-eagle3-postnorm), [1.7B](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-eagle3-postnorm)), trained on the same data. Both pick among 32,768 tokens, and EAGLE-3 guesses the number of tokens per round that is fastest for it, 8 or 9. 1,171 segments, averaged over six English and Mandarin test sets.
+
+| Device | Model | EAGLE-3 | EchoDraft-Full | Gain |
+|---|---|---|---|---|
+| RTX 3060 Ti | 0.6B | 1.97x | **2.34x** | 18% |
+| RTX 3060 Ti | 1.7B | 2.07x | **2.75x** | 31% |
+| Apple M5 | 0.6B | 1.90x | **2.44x** | 27% |
+| Apple M5 | 1.7B | 2.05x | **2.85x** | 38% |
 
 None of the test recordings is in the training data. The RTX 3060 Ti ran PyTorch with CUDA Graphs in bfloat16, the M5 ran MLX with Qwen in 8 bits. The CUDA Graphs loop is not in this repository; `torch_try.py` uses plain PyTorch and is slower. The [report](https://huggingface.co/spaces/Maxkuo/echodraft-full) has the results of every test set.
 

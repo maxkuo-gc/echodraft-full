@@ -6,6 +6,8 @@ EchoDraft-Full 是加速 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 的小
 
 | Qwen3-ASR 模型 | EchoDraft-Full |
 |---|---|
+| [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | [Qwen3-ASR-0.6B-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-EchoDraft-Full) |
+| [Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) | [Qwen3-ASR-1.7B-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-EchoDraft-Full) |
 | [Qwen3-ASR-0.6B-zh-TW](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-zh-TW) | [Qwen3-ASR-0.6B-zh-TW-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-zh-TW-EchoDraft-Full) |
 | [Qwen3-ASR-1.7B-zh-TW](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-zh-TW) | [Qwen3-ASR-1.7B-zh-TW-EchoDraft-Full](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-zh-TW-EchoDraft-Full) |
 
@@ -21,6 +23,17 @@ EchoDraft-Full 是加速 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 的小
 | RTX 3060 Ti | 1.7B | 2.19 倍 | **2.75 倍** | 24.1%（23.0 至 25.3） | 4.64 倍 |
 | Apple M5 | 0.6B | 1.92 倍 | **2.46 倍** | 27.5%（26.5 至 28.6） | 4.10 倍 |
 | Apple M5 | 1.7B | 2.22 倍 | **2.97 倍** | 33.6%（32.5 至 34.9） | 4.84 倍 |
+
+### 官方 Qwen3-ASR 與 EAGLE-3 的比較
+
+以官方的 Qwen3-ASR 訓練時，與加入 post-norm 的 EAGLE-3（[0.6B](https://huggingface.co/Maxkuo/Qwen3-ASR-0.6B-eagle3-postnorm)、[1.7B](https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-eagle3-postnorm)）比較。兩者的訓練資料相同，選字表同為 32,768 個 token，EAGLE-3 採用最快的每輪預測數（8 或 9 個）。測試共 1,171 段，數值為六個中英文測試集的平均。
+
+| 裝置 | 模型 | EAGLE-3 | EchoDraft-Full | 再快 |
+|---|---|---|---|---|
+| RTX 3060 Ti | 0.6B | 1.97 倍 | **2.34 倍** | 18% |
+| RTX 3060 Ti | 1.7B | 2.07 倍 | **2.75 倍** | 31% |
+| Apple M5 | 0.6B | 1.90 倍 | **2.44 倍** | 27% |
+| Apple M5 | 1.7B | 2.05 倍 | **2.85 倍** | 38% |
 
 測試錄音均不在訓練資料中。RTX 3060 Ti 使用 PyTorch、CUDA Graphs 與 bfloat16；M5 使用 MLX，Qwen 為 8 位元。CUDA Graphs 的解碼程式未收錄於此，`torch_try.py` 使用一般的 PyTorch，速度較慢。各測試集的結果見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-full?lang=zh)。
 
