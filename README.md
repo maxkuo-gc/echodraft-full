@@ -30,10 +30,10 @@ For the official Qwen3-ASR the comparison is with EAGLE-3 with post-norm ([0.6B]
 
 | Device | Model | EAGLE-3 | EchoDraft-Full | Gain |
 |---|---|---|---|---|
-| RTX 3060 Ti | 0.6B | 1.97x | **2.34x** | 18% |
+| RTX 3060 Ti | 0.6B | 1.98x | **2.34x** | 18% |
 | RTX 3060 Ti | 1.7B | 2.07x | **2.75x** | 31% |
-| Apple M5 | 0.6B | 1.90x | **2.44x** | 27% |
-| Apple M5 | 1.7B | 2.05x | **2.85x** | 38% |
+| Apple M5 | 0.6B | 1.91x | **2.47x** | 28% |
+| Apple M5 | 1.7B | 2.07x | **2.90x** | 39% |
 
 None of the test recordings is in the training data. The RTX 3060 Ti ran PyTorch with CUDA Graphs in bfloat16, the M5 ran MLX with Qwen in 8 bits. The CUDA Graphs loop is not in this repository; `torch_try.py` uses plain PyTorch and is slower. The [report](https://huggingface.co/spaces/Maxkuo/echodraft-full) has the results of every test set.
 

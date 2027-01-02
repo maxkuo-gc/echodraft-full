@@ -30,10 +30,10 @@ EchoDraft-Full 是加速 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 的小
 
 | 裝置 | 模型 | EAGLE-3 | EchoDraft-Full | 再快 |
 |---|---|---|---|---|
-| RTX 3060 Ti | 0.6B | 1.97 倍 | **2.34 倍** | 18% |
+| RTX 3060 Ti | 0.6B | 1.98 倍 | **2.34 倍** | 18% |
 | RTX 3060 Ti | 1.7B | 2.07 倍 | **2.75 倍** | 31% |
-| Apple M5 | 0.6B | 1.90 倍 | **2.44 倍** | 27% |
-| Apple M5 | 1.7B | 2.05 倍 | **2.85 倍** | 38% |
+| Apple M5 | 0.6B | 1.91 倍 | **2.47 倍** | 28% |
+| Apple M5 | 1.7B | 2.07 倍 | **2.90 倍** | 39% |
 
 測試錄音均不在訓練資料中。RTX 3060 Ti 使用 PyTorch、CUDA Graphs 與 bfloat16；M5 使用 MLX，Qwen 為 8 位元。CUDA Graphs 的解碼程式未收錄於此，`torch_try.py` 使用一般的 PyTorch，速度較慢。各測試集的結果見[報告](https://huggingface.co/spaces/Maxkuo/echodraft-full?lang=zh)。
 
