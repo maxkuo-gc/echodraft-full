@@ -2,7 +2,7 @@
 
 EchoDraft-Full 是加速 [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) 的小型輸出層，一次產生整句草稿。Qwen 每次最多驗證其中 63 個 token，並保留一致的部分，因此每個 token 仍由 Qwen 決定。
 
-[English](README.md) · [報告](https://huggingface.co/spaces/Maxkuo/echodraft-full?lang=zh) · [訓練資料](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-zh-TW-EchoDraft-Full-train) · [先前的方法 EchoDraft](https://github.com/maxkuo-gc/echodraft)
+[English](README.md) · [技術報告（英文 PDF）](docs/EchoDraft-Full-report.pdf) · [圖解報告](https://huggingface.co/spaces/Maxkuo/echodraft-full?lang=zh) · 訓練資料：[官方版](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-draft-train)、[台灣版](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-zh-TW-EchoDraft-Full-train) · [先前的方法 EchoDraft](https://github.com/maxkuo-gc/echodraft)
 
 | Qwen3-ASR 模型 | EchoDraft-Full |
 |---|---|

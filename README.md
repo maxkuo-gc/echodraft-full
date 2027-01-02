@@ -2,7 +2,7 @@
 
 A small head that writes a whole draft sentence at once and makes [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) transcribe faster. Qwen checks up to 63 tokens of the draft in one pass and keeps those it agrees with, so Qwen still decides every token.
 
-[繁體中文](README.zh-TW.md) · [Report](https://huggingface.co/spaces/Maxkuo/echodraft-full) · [Training data](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-zh-TW-EchoDraft-Full-train) · [EchoDraft, the earlier method](https://github.com/maxkuo-gc/echodraft)
+[繁體中文](README.zh-TW.md) · [Technical report (PDF)](docs/EchoDraft-Full-report.pdf) · [Illustrated report](https://huggingface.co/spaces/Maxkuo/echodraft-full) · Training data: [official](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-draft-train), [zh-TW](https://huggingface.co/datasets/Maxkuo/Qwen3-ASR-zh-TW-EchoDraft-Full-train) · [EchoDraft, the earlier method](https://github.com/maxkuo-gc/echodraft)
 
 | Qwen3-ASR model | EchoDraft-Full |
 |---|---|
